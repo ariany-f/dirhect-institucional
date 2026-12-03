@@ -2528,3 +2528,875 @@
 body.lp-hide-site-header header.header {
   display: none;
 }
+
+/* ==========================================================================
+   OPÇÃO C (nov/2026): produto logo após o hero, dor em uma frase,
+   3 passos curtos, selos de confiança e barra fixa em uma linha
+   ========================================================================== */
+.admissao-landing-page .admissao-context-first .context-kicker {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.admissao-landing-page .admissao-context-first .context-steps {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.admissao-landing-page .admissao-context-first .context-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.admissao-landing-page .admissao-context-first .context-step-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.admissao-landing-page .admissao-context-first .context-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.admissao-landing-page .admissao-context-first .context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+  padding: 0.35rem 0.75rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  /* Foto do topo some no celular: o produto aparece logo depois do botão */
+  .admissao-landing-page .admissao-hero-media {
+    display: none;
+  }
+
+  .admissao-landing-page .admissao-hero-grid {
+    padding-bottom: 2rem;
+  }
+
+  .admissao-landing-page .admissao-context-first {
+    padding: 2.5rem 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .admissao-context-grid {
+    gap: 1.75rem;
+  }
+
+  /* Painel primeiro, texto depois */
+  .admissao-landing-page .admissao-context-first .admissao-context-visual {
+    order: 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .context-chips {
+    justify-content: center;
+  }
+
+  .admissao-landing-page .admissao-context-first .context-steps {
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Barra fixa em uma linha */
+  .admissao-landing-page .admissao-sticky-cta-mobile {
+    padding: 0.65rem 1rem;
+  }
+
+  .admissao-landing-page .sticky-cta-content {
+    gap: 0.75rem;
+  }
+
+  .admissao-landing-page .sticky-title {
+    display: none;
+  }
+
+  .admissao-landing-page .sticky-price {
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+}
+
+/* Opção C — frase de dor acima do painel e painel compacto no celular */
+.admissao-landing-page .admissao-context-first > .context-kicker {
+  display: block;
+  text-align: center;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0C004C;
+  margin: 0 auto 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .admissao-landing-page .admissao-context-first > .context-kicker {
+    margin-bottom: 1.25rem;
+    padding: 0 1.5rem;
+  }
+
+  .admissao-landing-page .admissao-context-first .admissao-context-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admissao-landing-page .admissao-context-first .admissao-context-visual,
+  .admissao-landing-page .admissao-context-first .dashboard-mockup-container {
+    min-width: 0;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .admissao-landing-page .admissao-context-first .dashboard-mockup-header {
+    padding: 0.6rem 0.9rem;
+    gap: 0.9rem;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-title {
+    font-size: 0.7rem;
+  }
+
+  .admissao-landing-page .admissao-context-first .dashboard-mockup-body {
+    padding: 0.9rem;
+  }
+
+  .admissao-landing-page .admissao-context-first .dashboard-list-title {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-list-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-name {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-subtext,
+  .admissao-landing-page .admissao-context-first .mockup-status-badge,
+  .admissao-landing-page .admissao-context-first .mockup-checklist-box {
+    display: none;
+  }
+
+  .admissao-landing-page .admissao-context-first .context-btn {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .admissao-landing-page .admissao-context-first .admissao-context-text,
+  .admissao-landing-page .admissao-context-first .admissao-context-content {
+    text-align: center;
+  }
+
+  .admissao-landing-page .admissao-context-first h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  /* Os 3 passos já explicam; o parágrafo longo sai no celular */
+  .admissao-landing-page .admissao-context-first h2 + p {
+    display: none;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-item-info {
+    min-width: 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .mockup-item-info > div {
+    min-width: 0;
+  }
+
+  .admissao-landing-page .admissao-context-first .admissao-btn-primary {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   DOBRAS 2 E 3 COPIADAS DA PRÉVIA 2026 (dirhect-site-preview-2026)
+   Mesmos textos, medidas, cores e fontes da prévia; prefixo pv26 para não
+   conflitar com o CSS do site.
+   ========================================================================== */
+.admissao-landing-page .pv26 {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2d3034;
+  text-align: left;
+}
+
+.admissao-landing-page .pv26 h2,
+.admissao-landing-page .pv26 h3 {
+  font-family: Manrope, "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.043em;
+  color: #2d3034;
+  margin: 0;
+}
+
+.admissao-landing-page .pv26 p { margin: 0; }
+
+.admissao-landing-page .pv26-wrap {
+  width: min(1180px, 100% - 48px);
+  margin: 0 auto;
+}
+
+.admissao-landing-page .pv26-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #bc7d00;
+  margin-bottom: 20px;
+}
+
+.admissao-landing-page .pv26-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  background: #ffaa00;
+  border-radius: 2px;
+}
+
+/* Dobra 2 — clientes */
+.admissao-landing-page .pv26-clients-band {
+  padding: 64px 0 56px;
+  background: #fbfbfa;
+  border-bottom: 1px solid #e9e9e7;
+  overflow: hidden;
+}
+
+.admissao-landing-page .pv26-clients-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 30px;
+}
+
+.admissao-landing-page .pv26-clients-heading h2 {
+  font-size: clamp(25px, 2.65vw, 37px);
+  max-width: 760px;
+}
+
+.admissao-landing-page .pv26-clients-heading .pv26-eyebrow { margin-bottom: 12px; }
+
+.admissao-landing-page .pv26-clients-heading > p {
+  font-size: 14px;
+  color: #71767b;
+  max-width: 340px;
+}
+
+.admissao-landing-page .pv26-brand-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 17px 0 22px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.admissao-landing-page .pv26-brand-marquee-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: pv26-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.admissao-landing-page .pv26-brand-marquee:hover .pv26-brand-marquee-track { animation-play-state: paused; }
+
+.admissao-landing-page .pv26-brand-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 67px;
+  padding-right: 67px;
+  white-space: nowrap;
+}
+
+.admissao-landing-page .pv26-brand-item {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+  min-width: 145px;
+  min-height: 72px;
+  line-height: 1.13;
+  color: #55575a;
+  filter: grayscale(1);
+  opacity: 0.85;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.admissao-landing-page .pv26-brand-main {
+  font-family: Manrope, "DM Sans", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: -0.06em;
+}
+
+.admissao-landing-page .pv26-brand-sub {
+  font-family: "DM Sans", system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 850;
+  margin-top: 5px;
+}
+
+.admissao-landing-page .pv26-brand-fm .pv26-brand-main { font-size: 22px; letter-spacing: -0.06em; }
+.admissao-landing-page .pv26-brand-fm .pv26-brand-sub { font-size: 18px; letter-spacing: -0.035em; margin-top: -2px; text-transform: none; font-weight: 800; }
+.admissao-landing-page .pv26-brand-amb .pv26-brand-main { font-style: italic; font-size: 27px; letter-spacing: -0.08em; }
+.admissao-landing-page .pv26-brand-ebco .pv26-brand-main { font-size: 28px; letter-spacing: 0.06em; }
+.admissao-landing-page .pv26-brand-ebco .pv26-brand-sub { letter-spacing: 0.25em; }
+.admissao-landing-page .pv26-brand-bk .pv26-brand-main { font-family: Georgia, serif; font-weight: 900; font-size: 29px; letter-spacing: -0.065em; text-transform: uppercase; }
+.admissao-landing-page .pv26-brand-bk .pv26-brand-sub { font-family: Georgia, serif; letter-spacing: 0.02em; font-size: 25px; margin-top: -3px; }
+.admissao-landing-page .pv26-brand-novita .pv26-brand-main { font-family: Georgia, serif; font-style: italic; font-size: 30px; letter-spacing: -0.045em; }
+.admissao-landing-page .pv26-brand-novita .pv26-brand-sub { font-size: 9px; letter-spacing: 0.22em; }
+.admissao-landing-page .pv26-brand-verde .pv26-brand-main { font-size: 28px; letter-spacing: -0.08em; }
+.admissao-landing-page .pv26-brand-techscan .pv26-brand-main { font-size: 25px; text-transform: uppercase; letter-spacing: 0.075em; }
+.admissao-landing-page .pv26-brand-bwg .pv26-brand-main { font-size: 36px; letter-spacing: -0.055em; }
+.admissao-landing-page .pv26-brand-eldorado .pv26-brand-main { font-size: 28px; letter-spacing: -0.07em; }
+.admissao-landing-page .pv26-brand-eldorado .pv26-brand-sub { letter-spacing: 0.13em; font-size: 9px; }
+
+.admissao-landing-page .pv26-client-visual-note {
+  font-size: 11px;
+  color: #929292;
+  text-align: center;
+  margin-top: 9px;
+}
+
+@keyframes pv26-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Dobra 3 — três soluções */
+.admissao-landing-page .pv26-section { padding: 94px 0; background: #fff; }
+
+.admissao-landing-page .pv26-section-head { max-width: 790px; margin-bottom: 41px; }
+
+.admissao-landing-page .pv26-section-head h2 { font-size: clamp(30px, 2.8vw, 36px); }
+
+.admissao-landing-page .pv26-section-head p {
+  color: #687079;
+  font-size: 17px;
+  line-height: 1.65;
+  margin-top: 17px;
+}
+
+.admissao-landing-page .pv26-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.admissao-landing-page .pv26-module-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e2e3e4;
+  border-radius: 18px;
+  padding: 27px 26px;
+  min-height: 293px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admissao-landing-page .pv26-module-card:hover {
+  border-color: #f1c35e;
+  box-shadow: 0 18px 55px rgba(24, 28, 30, 0.09);
+  transform: translateY(-3px);
+}
+
+.admissao-landing-page .pv26-module-card::before {
+  content: "";
+  position: absolute;
+  width: 43px;
+  height: 4px;
+  background: #ffaa00;
+  border-radius: 3px;
+  top: 0;
+  left: 27px;
+}
+
+.admissao-landing-page .pv26-card-number {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  color: #b17c13;
+  margin-bottom: 39px;
+}
+
+.admissao-landing-page .pv26-module-card h3 { font-size: 23px; }
+
+.admissao-landing-page .pv26-module-card p {
+  color: #73767b;
+  font-size: 14px;
+  margin: 14px 0 24px;
+  line-height: 1.7;
+}
+
+.admissao-landing-page .pv26-card-bottom {
+  color: #36383a;
+  font-weight: 900;
+  font-size: 13px;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.admissao-landing-page .pv26-card-bottom span { color: #bc810c; font-size: 19px; }
+
+.admissao-landing-page .pv26-foundation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  margin-top: 22px;
+  background: #3d3e41;
+  border-radius: 18px;
+  padding: 27px 30px;
+  color: #fff;
+}
+
+.admissao-landing-page .pv26-foundation-kicker {
+  color: #ffcd75;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.admissao-landing-page .pv26-foundation h3 { font-size: 25px; margin: 6px 0; color: #fff; }
+
+.admissao-landing-page .pv26-foundation p { color: #d7d8db; max-width: 760px; font-size: 14px; line-height: 1.6; }
+
+.admissao-landing-page .pv26-btn {
+  flex-shrink: 0;
+  border: 1px solid #ffaa00;
+  background: #ffaa00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 10px;
+  padding: 15px 21px;
+  min-height: 48px;
+  color: #2c2b28;
+  font-family: inherit;
+  font-weight: 850;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.admissao-landing-page .pv26-btn span { font-size: 16px; }
+
+.admissao-landing-page .pv26-btn:hover {
+  background: #f5a000;
+  border-color: #f5a000;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 170, 0, 0.18);
+}
+
+@media (max-width: 950px) {
+  .admissao-landing-page .pv26-clients-heading { align-items: start; flex-direction: column; gap: 13px; }
+}
+
+@media (max-width: 900px) {
+  .admissao-landing-page .pv26-module-grid { grid-template-columns: repeat(2, 1fr); }
+  .admissao-landing-page .pv26-foundation { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 700px) {
+  .admissao-landing-page .pv26-brand-marquee-group { gap: 40px; padding-right: 40px; }
+  .admissao-landing-page .pv26-brand-marquee-track { animation-duration: 34s; }
+  .admissao-landing-page .pv26-brand-item { min-width: 120px; }
+  .admissao-landing-page .pv26-brand-main { font-size: 20px; }
+  .admissao-landing-page .pv26-clients-band { padding-bottom: 46px; }
+  .admissao-landing-page .pv26-client-visual-note { text-align: left; }
+}
+
+@media (max-width: 650px) {
+  .admissao-landing-page .pv26-clients-band { padding-top: 43px; }
+}
+
+@media (max-width: 600px) {
+  .admissao-landing-page .pv26-wrap { width: min(100% - 32px, 1180px); }
+  .admissao-landing-page .pv26-section { padding: 60px 0; }
+  .admissao-landing-page .pv26-section-head { margin-bottom: 26px; }
+  .admissao-landing-page .pv26-section-head p { font-size: 15px; }
+  .admissao-landing-page .pv26-module-grid { grid-template-columns: 1fr; }
+  .admissao-landing-page .pv26-module-card { min-height: 250px; }
+  .admissao-landing-page .pv26-foundation { padding: 23px; }
+  .admissao-landing-page .pv26-foundation h3 { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admissao-landing-page .pv26-brand-marquee-track { animation: none; }
+  .admissao-landing-page .pv26-brand-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .admissao-landing-page .pv26-brand-marquee-group[aria-hidden="true"] { display: none; }
+}
+
+/* Perguntas frequentes no formato da dobra "Dúvidas comuns de quem avalia" (prévia 2026) */
+.admissao-landing-page .pv26-faq-section { background: #fff; }
+
+.admissao-landing-page .pv26-faq-wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 85px;
+}
+
+.admissao-landing-page .pv26-faq-wrap h2 {
+  font-size: clamp(30px, 2.8vw, 36px);
+}
+
+.admissao-landing-page .pv26-faq-wrap > div:first-child > .pv26-faq-intro {
+  margin: 17px 0 24px;
+  color: #72777d;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.admissao-landing-page .pv26-btn-ghost {
+  border-color: #b2b3b4;
+  background: transparent;
+  color: #2d3034;
+}
+
+.admissao-landing-page .pv26-btn-ghost:hover {
+  background: rgba(45, 48, 52, 0.05);
+  border-color: #8d8f92;
+  box-shadow: none;
+}
+
+.admissao-landing-page .pv26-faq-list { border-top: 1px solid #ddd; }
+
+.admissao-landing-page .pv26-faq-list details {
+  border-bottom: 1px solid #ddd;
+  padding: 18px 2px;
+}
+
+.admissao-landing-page .pv26-faq-list summary {
+  cursor: pointer;
+  font-weight: 850;
+  font-family: Manrope, "DM Sans", sans-serif;
+  font-size: 14px;
+  color: #2d3034;
+  padding-right: 35px;
+  position: relative;
+  list-style: none;
+}
+
+.admissao-landing-page .pv26-faq-list summary::-webkit-details-marker { display: none; }
+
+.admissao-landing-page .pv26-faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 5px;
+  top: -4px;
+  font-size: 22px;
+  color: #b17c1e;
+}
+
+.admissao-landing-page .pv26-faq-list details[open] summary::after { content: "−"; }
+
+.admissao-landing-page .pv26-faq-list details p {
+  color: #73777a;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0 3px;
+}
+
+@media (max-width: 900px) {
+  .admissao-landing-page .pv26-faq-wrap { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* Logos oficiais dos clientes no carrossel (monocromáticos, como na prévia) */
+.admissao-landing-page .pv26-brand-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.35);
+  opacity: 0.8;
+}
+
+.admissao-landing-page .pv26-brand-novita .pv26-brand-logo { height: 46px; }
+.admissao-landing-page .pv26-brand-bwg .pv26-brand-logo { height: 34px; }
+
+.admissao-landing-page .pv26-brand-bk .pv26-brand-logo { height: 52px; }
+
+@media (max-width: 700px) {
+  .admissao-landing-page .pv26-brand-logo { height: 32px; max-width: 140px; }
+  .admissao-landing-page .pv26-brand-bk .pv26-brand-logo { height: 42px; }
+}
+
+/* Burger King: o filtro escuro padrão apagava o texto sobre o pão; aqui só tira a cor e aumenta o contraste */
+.admissao-landing-page .pv26-brand-bk .pv26-brand-logo {
+  filter: grayscale(1) contrast(1.6) brightness(1.05);
+  opacity: 0.9;
+}
+
+/* Dobra "Conheça a ARHIA" copiada da prévia 2026 */
+.admissao-landing-page .pv26-arhia {
+  background: linear-gradient(124deg, #323436, #252629);
+  color: #fff;
+  overflow: hidden;
+}
+
+.admissao-landing-page .pv26-arhia-grid {
+  display: grid;
+  grid-template-columns: 1.03fr 0.97fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.admissao-landing-page .pv26-arhia-eyebrow {
+  font-size: 11px;
+  color: #ffc44b;
+  letter-spacing: 0.12em;
+  font-weight: 900;
+  margin-bottom: 21px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admissao-landing-page .pv26-arhia-eyebrow > span { font-size: 25px; line-height: 0.75; }
+
+.admissao-landing-page .pv26-arhia h2 { font-size: clamp(35px, 4vw, 51px); color: #fff; }
+
+.admissao-landing-page .pv26-arhia h2 em { font-style: normal; color: #ffaa00; }
+
+.admissao-landing-page .pv26-arhia-copy > p {
+  font-size: 16px;
+  color: #cbd0d2;
+  line-height: 1.75;
+  margin: 21px 0;
+}
+
+.admissao-landing-page .pv26-arhia-benefits {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 23px 0 31px;
+}
+
+.admissao-landing-page .pv26-arhia-benefits span {
+  font-size: 11px;
+  color: #f7d890;
+  border: 1px solid rgba(255, 170, 0, 0.24);
+  padding: 8px 10px;
+  border-radius: 30px;
+}
+
+.admissao-landing-page .pv26-arhia-preview {
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  color: #34383b;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.admissao-landing-page .pv26-arhia-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 18px;
+}
+
+.admissao-landing-page .pv26-arhia-top > strong {
+  font: 900 20px Manrope, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.admissao-landing-page .pv26-arhia-top > small {
+  margin-left: auto;
+  font-size: 9px;
+  color: #b18222;
+  font-weight: 900;
+}
+
+.admissao-landing-page .pv26-arhia-pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffaa00;
+  box-shadow: 0 0 0 5px #fff2cc;
+}
+
+.admissao-landing-page .pv26-arhia-dialog {
+  background: #f6f7f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  margin: 20px 0;
+  padding: 20px;
+}
+
+.admissao-landing-page .pv26-arhia-dialog > span {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: #a8791b;
+  font-weight: 900;
+}
+
+.admissao-landing-page .pv26-arhia-dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 8px;
+  color: #565b5e;
+}
+
+.admissao-landing-page .pv26-arhia-result {
+  padding: 18px;
+  border: 1px solid #f1d994;
+  background: #fffbf1;
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.admissao-landing-page .pv26-arhia-result > span { font-size: 10px; color: #a8781b; font-weight: 900; }
+
+.admissao-landing-page .pv26-arhia-result > strong { font-size: 16px; }
+
+.admissao-landing-page .pv26-arhia-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.admissao-landing-page .pv26-arhia-fields i {
+  font-style: normal;
+  background: #fff;
+  border: 1px solid #eae7df;
+  border-radius: 7px;
+  color: #7a7d7e;
+  padding: 10px 9px;
+  font-size: 10px;
+}
+
+.admissao-landing-page .pv26-arhia-result > small { font-size: 10px; color: #9a958b; }
+
+@media (max-width: 1020px) {
+  .admissao-landing-page .pv26-arhia-grid { grid-template-columns: 1fr; }
+  .admissao-landing-page .pv26-arhia-preview { max-width: 680px; }
+}
+
+/* Bolinhas do carrossel: área de toque maior no celular, sem mudar o visual */
+.admissao-landing-page .other-products-dot { position: relative; }
+.admissao-landing-page .other-products-dot::after {
+  content: "";
+  position: absolute;
+  inset: -16px -6px;
+}
+
+/* Ajustes de smartphone (30/nov) */
+@media (max-width: 768px) {
+  /* Botão do hero com fonte um pouco menor */
+  .admissao-landing-page .admissao-hero .admissao-btn-primary {
+    font-size: 14px;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  /* Dobra "Clientes e relacionamentos" mais compacta */
+  .admissao-landing-page .pv26-clients-band { padding: 28px 0 22px; }
+  .admissao-landing-page .pv26-clients-heading { margin-bottom: 12px; gap: 8px; }
+  .admissao-landing-page .pv26-clients-heading .pv26-eyebrow { margin-bottom: 8px; }
+  .admissao-landing-page .pv26-clients-heading h2 { font-size: 23px; }
+  .admissao-landing-page .pv26-clients-heading > p { font-size: 13px; }
+  .admissao-landing-page .pv26-brand-marquee { padding: 6px 0 8px; }
+  .admissao-landing-page .pv26-brand-item { min-height: 56px; }
+}
+
+/* Ajustes de smartphone (30/nov, 2) */
+@media (max-width: 768px) {
+  /* Todos os botões laranja principais com fonte menor (hero, produto, foto, oferta, chamada final) */
+  .admissao-landing-page .admissao-btn-primary:not(.sticky-btn) {
+    font-size: 14px;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  /* Dobra "Por que admitir com a Dirhect" mais compacta */
+  .admissao-landing-page .pv26-section:not(.pv26-arhia):not(.pv26-faq-section) { padding: 36px 0 40px; }
+  .admissao-landing-page .pv26-section-head { margin-bottom: 18px; }
+  .admissao-landing-page .pv26-section-head .pv26-eyebrow { margin-bottom: 12px; }
+  .admissao-landing-page .pv26-section-head h2 { font-size: 25px; }
+  .admissao-landing-page .pv26-section-head p { font-size: 14px; margin-top: 10px; }
+  .admissao-landing-page .pv26-module-grid { gap: 12px; }
+  .admissao-landing-page .pv26-module-card { min-height: 0; padding: 20px 18px; border-radius: 16px; }
+  .admissao-landing-page .pv26-module-card::before { left: 18px; width: 36px; }
+  .admissao-landing-page .pv26-card-number { margin-bottom: 14px; font-size: 10px; }
+  .admissao-landing-page .pv26-module-card h3 { font-size: 20px; }
+  .admissao-landing-page .pv26-module-card p { font-size: 13.5px; line-height: 1.6; margin: 8px 0 14px; }
+  .admissao-landing-page .pv26-card-bottom { font-size: 12.5px; }
+  .admissao-landing-page .pv26-card-bottom span { font-size: 17px; }
+  .admissao-landing-page .pv26-foundation { margin-top: 12px; padding: 18px; gap: 16px; }
+  .admissao-landing-page .pv26-foundation h3 { font-size: 19px; }
+  .admissao-landing-page .pv26-foundation p { font-size: 13px; }
+}

@@ -3,14 +3,11 @@ import { trackLead } from '../services/analytics';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Users, 
   FileText, 
   CheckCircle2, 
   Shield, 
   ArrowRight,
   Check,
-  AlertTriangle,
-  FileSpreadsheet,
   AlertCircle,
   X,
   Send,
@@ -105,6 +102,24 @@ const BASE_SET_INDEX = 2; // Conjunto central
 const BASE_OFFSET = BASE_SET_INDEX * OTHER_PRODUCTS.length; // 12
 const CAROUSEL_ITEMS = Array.from({ length: REPEAT_SETS }).flatMap(() => OTHER_PRODUCTS);
 
+const PV26_BRANDS = [
+  { cls: 'fm', name: 'Forvis Mazars', logo: '/images/logos/clientes/forvis-mazars.svg' },
+  { cls: 'amb', name: 'Ambipar', logo: '/images/logos/clientes/ambipar.png' },
+  { cls: 'ebco', name: 'Ebco System', logo: '/images/logos/clientes/ebco.png' },
+  { cls: 'bk', name: 'Burger King', logo: '/images/logos/clientes/burger-king.svg' },
+  { cls: 'novita', name: 'Novitá Restaurantes', logo: '/images/logos/clientes/novita.png' },
+  { cls: 'verde', name: 'Verdemais', main: 'Verdemais' },
+  { cls: 'techscan', name: 'Techscan', logo: '/images/logos/clientes/techscan.png' },
+  { cls: 'bwg', name: 'BWG', logo: '/images/logos/clientes/bwg.png' },
+  { cls: 'eldorado', name: 'Eldorado Papel e Celulose', logo: '/images/logos/clientes/eldorado.svg' }
+];
+
+const PV26_MODULES = [
+  { number: '01 · CELULAR', title: 'Tudo pelo celular', text: 'O novo colaborador recebe um link e envia dados e documentos de onde estiver, sem papel e sem WhatsApp.', cta: 'Como o colaborador envia' },
+  { number: '02 · PAINEL', title: 'Tudo em um só painel', text: 'O RH acompanha cada admissão e sabe exatamente o que já chegou e o que ainda falta, sem cobrar ninguém por mensagem.', cta: 'Ver o painel do RH' },
+  { number: '03 · SEM MENSALIDADE', title: 'R$ 55 por admissão', text: 'Você paga só pelas admissões que fizer, sem precisar contratar uma plataforma completa de RH.', cta: 'Começar por R$ 55' }
+];
+
 const FAQ_ITEMS = [
   {
     q: 'Preciso pagar mensalidade?',
@@ -116,7 +131,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Funciona integrado ao meu ERP ou sistema de folha?',
-    a: 'O plano avulso de R$ 55 não inclui integração. Se você precisa conectar a admissão a sistemas como TOTVS, SAP, LG ou Gupy, fale com a equipe Dirhect.'
+    a: 'Sim. Conectamos a admissão a sistemas como TOTVS, SAP, LG e Gupy em planos sob medida. Fale com a equipe Dirhect para montar o seu.'
   },
   {
     q: 'Como eu começo?',
@@ -134,7 +149,6 @@ const Admissao55 = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [activeStep, setActiveStep] = useState(1);
   
   const [formData, setFormData] = useState({
     nomeContato: '',
@@ -230,6 +244,17 @@ const Admissao55 = () => {
     setCurrentIndex((prev) => prev + diff);
   };
 
+  // Fontes das dobras copiadas da prévia 2026 (Manrope + DM Sans)
+  useEffect(() => {
+    const id = 'pv26-fonts';
+    if (document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=DM+Sans:wght@400;500;700;800;900&display=swap';
+    document.head.appendChild(link);
+  }, []);
+
   // Scroll to top on load
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -258,13 +283,6 @@ const Admissao55 = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Loop for the process steps (every 2 seconds)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveStep(prev => (prev === 4 ? 1 : prev + 1));
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
 
   const openFormModal = () => {
     setShowModal(true);
@@ -435,117 +453,68 @@ const Admissao55 = () => {
         </div>
       </section>
 
-      {/* SEÇÃO DESTAQUE — PERSONALIZAÇÃO */}
-      <section className="admissao-custom-banner-section" aria-label="Diferencial de personalização">
-        <div className="landing-container">
-          <div className="admissao-custom-banner-card">
-            <Sparkles size={18} className="custom-banner-icon" aria-hidden="true" />
-            <p className="custom-banner-phrase">
-              Admissão digital <span className="custom-banner-highlight">totalmente personalizável</span>, que se adapta às necessidades da sua empresa.
-            </p>
+      {/* DOBRA 2 — CLIENTES E RELACIONAMENTOS (copiada da prévia 2026) */}
+      <section className="pv26 pv26-clients-band" aria-labelledby="pv26-clientes-titulo">
+        <div className="pv26-wrap">
+          <div className="pv26-clients-heading">
+            <div>
+              <div className="pv26-eyebrow">CLIENTES E RELACIONAMENTOS</div>
+              <h2 id="pv26-clientes-titulo">Marcas que fazem parte da nossa trajetória.</h2>
+            </div>
+            <p>Uma experiência de RH mais conectada para diferentes operações e setores.</p>
+          </div>
+        </div>
+        <div className="pv26-brand-marquee" aria-label="Forvis Mazars, Ambipar, Ebco System, Burger King, Novitá Restaurantes, Verdemais, Techscan, BWG e Eldorado Papel e Celulose">
+          <div className="pv26-brand-marquee-track">
+            {[0, 1].map((g) => (
+              <div key={g} className="pv26-brand-marquee-group" aria-hidden={g === 1 ? 'true' : undefined}>
+                {PV26_BRANDS.map((b) => (
+                  <div key={b.cls} className={`pv26-brand-item pv26-brand-${b.cls}`}>
+                    {b.logo ? (
+                      <img src={b.logo} alt={g === 0 ? b.name : ''} className="pv26-brand-logo" />
+                    ) : (
+                      <span className="pv26-brand-main">{b.main}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-
-
-      {/* SEÇÃO 02 — A DOR */}
-      <section className="admissao-pain-section">
-        <div className="landing-container">
-          <div className="admissao-section-header">
-            <h2>A admissão ainda começa no WhatsApp?</h2>
-            <p className="admissao-section-desc">
-              Documentos enviados por WhatsApp, informações faltando, e-mails, planilhas e horas gastas conferindo dados. Um processo que deveria ser simples acaba consumindo o tempo do RH.
-            </p>
+      {/* DOBRA 3 — O QUE O DIRHECT OFERECE (copiada da prévia 2026) */}
+      <section className="pv26 pv26-section" aria-labelledby="pv26-solucoes-titulo">
+        <div className="pv26-wrap">
+          <div className="pv26-section-head">
+            <div className="pv26-eyebrow">POR QUE ADMITIR COM A DIRHECT</div>
+            <h2 id="pv26-solucoes-titulo">Três motivos para sua admissão ser melhor com a Dirhect.</h2>
+            <p>Menos trabalho manual para o RH e mais simplicidade para quem está chegando.</p>
           </div>
-
-          <div className="admissao-pain-items">
-            <div className="admissao-pain-item">
-              <div className="pain-icon-wrapper">
-                <FileSpreadsheet size={24} className="pain-icon" />
-              </div>
-              <div className="pain-text-content">
-                <h3>Documentos espalhados</h3>
-                <p>Arquivos perdidos em e-mails ou conversas que atrasam a formalização.</p>
-              </div>
-            </div>
-
-            <div className="admissao-pain-item">
-              <div className="pain-icon-wrapper">
-                <AlertCircle size={24} className="pain-icon" />
-              </div>
-              <div className="pain-text-content">
-                <h3>Informações incompletas</h3>
-                <p>A necessidade constante de cobrar o colaborador por dados faltantes.</p>
-              </div>
-            </div>
-
-            <div className="admissao-pain-item">
-              <div className="pain-icon-wrapper">
-                <AlertTriangle size={24} className="pain-icon" />
-              </div>
-              <div className="pain-text-content">
-                <h3>Retrabalho do RH</h3>
-                <p>Digitação de dados manualmente em diferentes sistemas internos.</p>
-              </div>
-            </div>
+          <div className="pv26-module-grid">
+            {PV26_MODULES.map((m) => (
+              <button key={m.number} type="button" onClick={openFormModal} className="pv26-module-card">
+                <span className="pv26-card-number">{m.number}</span>
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+                <span className="pv26-card-bottom">{m.cta} <span aria-hidden="true">↗</span></span>
+              </button>
+            ))}
           </div>
-
-          <div className="admissao-pain-footer">
-            <p>Com a Admissão Digital Dirhect, todo o processo fica centralizado em um único lugar.</p>
+          <div className="pv26-foundation">
+            <div>
+              <span className="pv26-foundation-kicker">O QUE FAZ AS SOLUÇÕES TRABALHAREM JUNTAS</span>
+              <h3>BPMS + Custom Forms + Integrações</h3>
+              <p>Os fluxos configuráveis conectam sistemas e pessoas: cada etapa tem responsável, prazo, decisão e histórico.</p>
+            </div>
+            <button type="button" onClick={openFormModal} className="pv26-btn">Conhecer a tecnologia <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </section>
 
-      {/* SEÇÃO 03 — COMO FUNCIONA */}
-      <section className="admissao-steps-section">
-        <div className="landing-container">
-          <div className="admissao-section-header">
-            <h2>Da contratação à admissão em poucos passos</h2>
-          </div>
-
-          <div className="admissao-steps-flow">
-            <div className={`admissao-step ${activeStep === 1 ? 'active' : ''}`}>
-              <div className="step-number-container">
-                <span className="step-number">01</span>
-                {activeStep === 1 && <div className="step-pulse"></div>}
-              </div>
-              <h3>Envie a admissão</h3>
-              <p>O colaborador recebe o acesso para iniciar o processo.</p>
-            </div>
-
-            <div className={`admissao-step ${activeStep === 2 ? 'active' : ''}`}>
-              <div className="step-number-container">
-                <span className="step-number">02</span>
-                {activeStep === 2 && <div className="step-pulse"></div>}
-              </div>
-              <h3>Dados e documentos online</h3>
-              <p>Ele preenche as informações e envia os documentos necessários digitalmente.</p>
-            </div>
-
-            <div className={`admissao-step ${activeStep === 3 ? 'active' : ''}`}>
-              <div className="step-number-container">
-                <span className="step-number">03</span>
-                {activeStep === 3 && <div className="step-pulse"></div>}
-              </div>
-              <h3>O RH acompanha</h3>
-              <p>Veja o andamento da admissão e tudo que ainda precisa ser concluído.</p>
-            </div>
-
-            <div className={`admissao-step ${activeStep === 4 ? 'active' : ''}`}>
-              <div className="step-number-container">
-                <span className="step-number">04</span>
-                {activeStep === 4 && <div className="step-pulse"></div>}
-              </div>
-              <h3>Processo organizado</h3>
-              <p>As informações ficam centralizadas e prontas para seguir para as próximas etapas.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO 04 — PRODUTO EM CONTEXTO */}
-      <section className="admissao-context-section">
+      {/* SEÇÃO 02 — PRODUTO LOGO APÓS O HERO (dor em uma frase + painel + 3 passos) */}
+      <section className="admissao-context-section admissao-context-first" aria-label="Como funciona a Admissão Digital">
+        <p className="landing-container context-kicker">Chega de documentos perdidos no WhatsApp.</p>
         <div className="landing-container admissao-context-grid">
           <div className="admissao-context-visual" loading="lazy">
             {/* Mockup da Interface da Admissão Digital usando CSS Nativo */}
@@ -638,20 +607,17 @@ const Admissao55 = () => {
               O colaborador envia as informações. O RH acompanha o andamento. E os documentos deixam de ficar espalhados entre e-mails, mensagens e planilhas.
             </p>
 
-            <ul className="admissao-checklist">
-              <li>
-                <div className="checklist-icon"><Check size={16} /></div>
-                <span>Dados centralizados</span>
-              </li>
-              <li>
-                <div className="checklist-icon"><Check size={16} /></div>
-                <span>Documentos organizados</span>
-              </li>
-              <li>
-                <div className="checklist-icon"><Check size={16} /></div>
-                <span>Acompanhamento do processo</span>
-              </li>
-            </ul>
+            <ol className="context-steps">
+              <li><span className="context-step-num">1</span><span>Você envia o link de admissão</span></li>
+              <li><span className="context-step-num">2</span><span>O colaborador manda dados e documentos pelo celular</span></li>
+              <li><span className="context-step-num">3</span><span>O RH acompanha tudo no painel</span></li>
+            </ol>
+
+            <div className="context-chips">
+              <span className="context-chip"><Check size={13} strokeWidth={3} aria-hidden="true" /> Sem mensalidade</span>
+              <span className="context-chip"><Check size={13} strokeWidth={3} aria-hidden="true" /> Personalizável</span>
+              <span className="context-chip"><Shield size={13} aria-hidden="true" /> Dados protegidos (LGPD)</span>
+            </div>
 
             <button onClick={openFormModal} className="admissao-btn-primary context-btn">
               COMEÇAR MINHA ADMISSÃO DIGITAL
@@ -661,32 +627,24 @@ const Admissao55 = () => {
         </div>
       </section>
 
-      {/* SEÇÃO 05 — BENEFÍCIOS */}
-      <section className="admissao-benefits-section">
-        <div className="landing-container">
-          <div className="admissao-section-header">
-            <h2>Menos operação. Mais controle.</h2>
+      {/* DOBRA — CONHEÇA A ARHIA (copiada da prévia 2026, no lugar de "Menos operação. Mais controle.") */}
+      <section className="pv26 pv26-section pv26-arhia" aria-labelledby="pv26-arhia-title">
+        <div className="pv26-wrap pv26-arhia-grid">
+          <div className="pv26-arhia-copy">
+            <div className="pv26-arhia-eyebrow"><span aria-hidden="true">✦</span> CONHEÇA A ARHIA · INTELIGÊNCIA ARTIFICIAL DO DIRHECT</div>
+            <h2 id="pv26-arhia-title">Uma IA que lê os documentos da admissão <em>por você.</em></h2>
+            <p>O novo colaborador envia RG, CPF, CNH, comprovante de residência e os demais documentos pelo celular. A ARHIA faz a leitura e organiza as informações para o RH conferir, com muito menos digitação manual.</p>
+            <div className="pv26-arhia-benefits"><span>✦ Leitura de documentos</span><span>✦ Dados organizados para o RH</span><span>✦ Menos digitação manual</span></div>
+            <button type="button" onClick={openFormModal} className="pv26-btn">Conhecer a ARHIA <span aria-hidden="true">↗</span></button>
           </div>
-
-          <div className="admissao-benefits-grid">
-            <div className="benefit-card">
-              <h3>Economize tempo</h3>
-              <p>Reduza tarefas manuais e processos repetitivos.</p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Centralize informações</h3>
-              <p>Dados e documentos organizados em um único ambiente.</p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Reduza erros</h3>
-              <p>Evite informações incompletas e problemas causados por processos manuais.</p>
-            </div>
-
-            <div className="benefit-card">
-              <h3>Tenha mais controle</h3>
-              <p>Acompanhe cada admissão e saiba o que ainda precisa ser concluído.</p>
+          <div className="pv26-arhia-preview" aria-label="Simulação de leitura de documentos com a ARHIA">
+            <div className="pv26-arhia-top"><span className="pv26-arhia-pulse"></span><strong>ARHIA</strong><small>* EXEMPLO VISUAL</small></div>
+            <div className="pv26-arhia-dialog"><span>O COLABORADOR ENVIA</span><p>Foto do RG ou da CNH e do comprovante de residência, tiradas pelo celular durante a admissão.</p></div>
+            <div className="pv26-arhia-result">
+              <span><span aria-hidden="true">✦</span> O QUE A ARHIA LEU *</span>
+              <strong>Dados do novo colaborador</strong>
+              <div className="pv26-arhia-fields"><i>Nome completo</i><i>CPF</i><i>Data de nascimento</i><i>Endereço</i></div>
+              <small>Prévia ilustrativa, não conectada à IA real.</small>
             </div>
           </div>
         </div>
@@ -725,11 +683,10 @@ const Admissao55 = () => {
           <div className="integration-short-card">
             <Layers size={22} className="integration-short-icon" aria-hidden="true" />
             <p>
-              <strong>Precisa integrar com seu ERP ou folha?</strong> O plano avulso de R$ 55 não inclui integração.
-              Para conectar a admissão a sistemas como TOTVS, SAP, LG ou Gupy,{' '}
+              <strong>Precisa integrar com seu ERP ou folha?</strong> Conectamos a admissão a sistemas como TOTVS, SAP, LG e Gupy em planos sob medida.{' '}
               <button type="button" onClick={openFormModal} className="integration-short-link">
-                fale com a equipe Dirhect
-              </button>.
+                Fale com a equipe Dirhect
+              </button>
             </p>
           </div>
         </div>
@@ -766,13 +723,20 @@ const Admissao55 = () => {
         </div>
       </section>
 
-      {/* SEÇÃO — PERGUNTAS FREQUENTES */}
-      <section className="admissao-faq-section" aria-labelledby="faq-title">
-        <div className="landing-container admissao-faq-container">
-          <h2 id="faq-title">Perguntas frequentes</h2>
-          <div className="admissao-faq-list">
+      {/* SEÇÃO — PERGUNTAS FREQUENTES (estrutura da dobra "Dúvidas comuns" da prévia 2026, conteúdo da página atual) */}
+      <section className="pv26 pv26-section pv26-faq-section" aria-labelledby="faq-title">
+        <div className="pv26-wrap pv26-faq-wrap">
+          <div>
+            <div className="pv26-eyebrow">DÚVIDAS COMUNS DE QUEM AVALIA</div>
+            <h2 id="faq-title">O que você precisa saber antes de contratar.</h2>
+            <p className="pv26-faq-intro">Mais clareza para RH, TI, Financeiro e Compras.</p>
+            <button type="button" onClick={openFormModal} className="pv26-btn pv26-btn-ghost">
+              Solicitar conversa comercial <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div className="pv26-faq-list">
             {FAQ_ITEMS.map((item) => (
-              <details key={item.q} className="admissao-faq-item">
+              <details key={item.q}>
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
               </details>
@@ -943,7 +907,6 @@ const Admissao55 = () => {
               <div className="modal-form-content">
                 <div className="modal-header">
                   <h3>Iniciar Admissão Digital</h3>
-                  <p>Preencha os dados abaixo para liberar seu acesso por apenas <strong>R$ 55 por admissão</strong>.</p>
                 </div>
                 
                 {submitError && (
@@ -1035,7 +998,7 @@ const Admissao55 = () => {
                     ) : (
                       <>
                         <Send size={18} />
-                        <span>Solicitar Acesso - R$ 55</span>
+                        <span>Entrar em contato</span>
                       </>
                     )}
                   </button>
